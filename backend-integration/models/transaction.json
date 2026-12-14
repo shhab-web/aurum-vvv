@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/transaction.json",
+  "title": "Transaction",
+  "description": "Proposed shape of one row in the dashboard.html transactions table, loaded through AurumAPI. Compare with transactions() in assets/js/api.js.",
+  "type": "object",
+  "required": ["id", "date", "type", "asset", "amount_display", "status"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "user_id": { "type": "string", "format": "uuid" },
+    "date": { "type": "string", "format": "date", "example": "2026-07-18" },
+    "type": {
+      "type": "string",
+      "description": "Matches the existing translation keys tx_buy/tx_sell/tx_swap/tx_deposit in assets/js/i18n.js — don't invent new types without adding translations for all 5 languages",
+      "enum": ["buy", "sell", "swap", "deposit"],
+      "example": "buy"
+    },
+    "asset": { "type": "string", "description": "e.g. 'BTC' or 'ETH → USDC' for swaps", "example": "BTC" },
+    "amount_display": { "type": "string", "description": "Pre-formatted display string, e.g. '+0.042 BTC' or '-120 SOL'", "example": "+0.042 BTC" },
+    "amount_raw": { "type": "number", "description": "Unformatted numeric amount, for sorting/filtering", "example": 0.042 },
+    "status": {
+      "type": "string",
+      "description": "Matches status_completed/status_pending/status_failed translation keys",
+      "enum": ["completed", "pending", "failed"],
+      "example": "completed"
+    }
+  }
+}

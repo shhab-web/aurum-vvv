@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/blog-post.json",
+  "title": "BlogPost",
+  "description": "One article in blog.html (the featured post + 6-card grid). Because the site is 5-language, every text field below must be an object keyed by language code rather than a plain string — see section 4 of 01-overview-and-integration-guide.txt about translatable content.",
+  "type": "object",
+  "required": ["id", "slug", "category", "title", "excerpt", "published_at", "read_minutes"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "slug": { "type": "string", "example": "how-ai-is-reshaping-portfolio-risk-management" },
+    "category": {
+      "type": "string",
+      "description": "Matches the tag_pill shown on each card — free text in the current data (Product/Markets/Security/AI/Guide/Company) but should itself be translated per language too",
+      "example": { "en": "Product", "ar": "المنتج", "zh": "产品", "hi": "उत्पाद", "fr": "Produit" }
+    },
+    "title": {
+      "type": "object",
+      "description": "Keyed by language code — en/ar/zh/hi/fr, matching assets/js/i18n.js",
+      "example": { "en": "Introducing multi-wallet support", "ar": "تقديم دعم المحافظ المتعددة" }
+    },
+    "excerpt": {
+      "type": "object",
+      "example": { "en": "Connect up to five wallets and manage them from a single AURUM dashboard.", "ar": "اربط حتى خمس محافظ وأدرها من لوحة تحكم AURUM واحدة." }
+    },
+    "body_html": { "type": "object", "description": "Full article content, also keyed by language code" },
+    "cover_image_url": { "type": ["string", "null"], "format": "uri" },
+    "published_at": { "type": "string", "format": "date", "example": "2026-07-10" },
+    "read_minutes": { "type": "integer", "example": 4 },
+    "is_featured": { "type": "boolean", "description": "Only one post should be true at a time — it renders in the large .blog-featured block", "example": false }
+  }
+}

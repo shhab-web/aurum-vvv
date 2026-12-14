@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — AURUM</title>
+<meta name="description" content="News, product updates, and research on AI investing and blockchain finance from the AURUM team.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script src="assets/vendor/ethers/ethers.umd.min.js"></script>
+</head>
+<body>
+
+<canvas id="bg-stars"></canvas>
+<div class="glow-orb cyan" style="width:460px;height:460px; top:-80px; right:-140px;"></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">AURUM</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="features.html" data-i18n="nav_features">Features</a></li>
+      <li><a href="pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+      <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="blockchain.html" data-i18n="nav_blockchain">Blockchain</a></li>
+      <li class="nav-more" id="navMore">
+        <a href="#"><span data-i18n="nav_more">More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="nav-more-menu">
+          <a href="about.html"><span data-i18n="nav_about">About</span></a>
+          <a href="blog.html" class="active"><span data-i18n="nav_blog">Blog</span></a>
+          <a href="contact.html"><span data-i18n="nav_contact">Contact</span></a>
+          <a href="dashboards/index.html"><span data-i18n="nav_modules">Dashboard modules</span></a>
+          <a href="login.html"><span data-i18n="nav_login">Login</span></a>
+        </div>
+      </li>
+      <li class="nav-mobile-only"><a href="#" class="nav-mobile-wallet" id="walletBtnMobile"><span class="dot"></span><span data-i18n="wallet_connect">Connect Wallet</span></a></li>
+      <li class="nav-mobile-only"><a href="pricing.html" class="nav-mobile-cta" data-i18n="cta_primary">Get Started Free</a></li>
+</ul>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langLabel">EN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu">
+          <button type="button" data-lang="en" class="active">English <span class="lang-code">EN</span></button>
+          <button type="button" data-lang="ar">العربية <span class="lang-code">AR</span></button>
+          <button type="button" data-lang="zh">中文 <span class="lang-code">ZH</span></button>
+          <button type="button" data-lang="hi">हिन्दी <span class="lang-code">HI</span></button>
+          <button type="button" data-lang="fr">Français <span class="lang-code">FR</span></button>
+        </div>
+      </div>
+      <button type="button" class="btn-wallet" id="walletBtn">
+        <span class="dot"></span>
+        <span id="walletLabel" data-i18n="wallet_connect">Connect Wallet</span>
+      </button>
+      <a href="pricing.html" class="btn-primary" data-i18n="cta_primary">Get Started Free</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html" data-i18n="nav_home">Home</a><span class="sep">/</span><span data-i18n="blog_crumb">Blog</span></div>
+    <span class="eyebrow" data-i18n="blog_crumb">Blog</span>
+    <h1 data-i18n="blog_head_title">Insights on AI, markets &amp; blockchain</h1>
+    <p data-i18n="blog_head_sub">News, product updates, and research from the AURUM team.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="blog-toolbar">
+      <div class="dash-search blog-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><input type="search" id="blogSearch" data-i18n-placeholder="blog_search_ph" placeholder="Search articles…" autocomplete="off"></div>
+      <div class="chips" id="blogChips" role="tablist"></div>
+    </div>
+
+    <div id="blogFeatured"></div>
+
+    <div class="blog-count" id="blogCount"></div>
+    <div class="blog-grid" id="blogGrid"></div>
+    <p class="blog-empty" id="blogEmpty" hidden data-i18n="blog_no_results">No articles match your search</p>
+    <div class="blog-more"><button type="button" class="btn-secondary" id="blogMore" data-i18n="blog_load_more">Load more articles</button></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="newsletter" id="newsletter">
+      <div class="nl-copy"><h2 data-i18n="nl_title">Get the weekly briefing</h2><p data-i18n="nl_sub">One short email a week.</p></div>
+      <form class="nl-form" id="nlForm" novalidate>
+        <div class="nl-row"><input type="email" id="nlEmail" placeholder="you@company.com" autocomplete="email" required><button type="submit" class="btn-primary" data-i18n="nl_btn">Subscribe</button></div>
+        <label class="nl-consent"><input type="checkbox" id="nlConsent"><span data-i18n="nl_consent">I agree to receive emails and accept the privacy policy.</span></label>
+        <p class="nl-msg" id="nlMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="cta-section">
+      <span class="eyebrow" data-i18n="cta_eyebrow">Start Today</span>
+      <h2 data-i18n="cta_title">Your wealth deserves an intelligent edge</h2>
+      <p data-i18n="cta_subtitle">Join thousands of investors already growing their portfolio with AURUM's AI and blockchain platform.</p>
+      <div class="cta-actions">
+        <a href="pricing.html" class="btn-primary" data-i18n="cta_primary">Get Started Free</a>
+        <a href="contact.html" class="btn-secondary" data-i18n="cta_talk">Talk to Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="justify-content:center;">AURUM</div>
+    <p data-i18n="footer_text">© 2026 AURUM. The Future of Digital Wealth.</p>
+    <div class="foot-links">
+      <a href="#" data-i18n="foot_privacy">Privacy Policy</a>
+      <a href="#" data-i18n="foot_terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/agency.config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/compliance.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/blog.js"></script>
+</body>
+</html>

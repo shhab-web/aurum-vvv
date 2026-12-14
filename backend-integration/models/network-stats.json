@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/network-stats.json",
+  "title": "NetworkStats",
+  "description": "Powers the 'Network at a glance' 4-stat strip on blockchain.html. These are currently static numbers; a real integration would poll a node/RPC provider or indexer on an interval and feed this shape in.",
+  "type": "object",
+  "required": ["total_transactions", "active_wallets", "avg_gas_price", "avg_block_time_seconds"],
+  "properties": {
+    "total_transactions": { "type": "number", "description": "In millions — matches data-count=\"184\" + the 'M' suffix already in the markup", "example": 184 },
+    "active_wallets": { "type": "number", "description": "In thousands — matches the 'K' suffix", "example": 62 },
+    "avg_gas_price": { "type": "number", "description": "In USD — matches the '$' prefix", "example": 0.4 },
+    "avg_block_time_seconds": { "type": "number", "example": 2.1 },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

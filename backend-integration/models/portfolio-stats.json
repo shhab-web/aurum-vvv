@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/portfolio-stats.json",
+  "title": "PortfolioStats",
+  "description": "Proposed shape for the stat cards of dashboard.html, which loads them through AurumAPI (mock data by default). Compare with stats() in assets/js/api.js before implementing.",
+  "type": "object",
+  "required": ["total_balance", "monthly_pl", "active_positions", "connected_wallets"],
+  "properties": {
+    "total_balance": {
+      "type": "object",
+      "description": "Card 1 — matches data-count=\"248904.12\" data-prefix=\"$\" data-decimals=\"2\"",
+      "required": ["value", "change_percent", "sparkline"],
+      "properties": {
+        "value": { "type": "number", "example": 248904.12 },
+        "prefix": { "type": "string", "example": "$" },
+        "decimals": { "type": "integer", "example": 2 },
+        "change_percent": { "type": "number", "example": 4.8 },
+        "trend": { "type": "string", "enum": ["up", "down", "flat"], "example": "up" },
+        "sparkline": {
+          "type": "array", "items": { "type": "number" },
+          "description": "12 points, oldest→newest — same format as the existing data-values=\"12,14,13,...\" attribute",
+          "example": [12,14,13,17,16,20,22,21,25,27,26,30]
+        }
+      }
+    },
+    "monthly_pl": {
+      "type": "object",
+      "description": "Card 2 — matches data-count=\"18420\" data-prefix=\"$\"",
+      "properties": {
+        "value": { "type": "number", "example": 18420 },
+        "prefix": { "type": "string", "example": "$" },
+        "change_percent": { "type": "number", "example": 12.5 },
+        "trend": { "type": "string", "enum": ["up", "down", "flat"], "example": "up" },
+        "sparkline": { "type": "array", "items": { "type": "number" }, "example": [8,10,9,11,10,14,13,16,15,19,18,22] }
+      }
+    },
+    "active_positions": {
+      "type": "object",
+      "description": "Card 3 — matches data-count=\"27\" (no prefix, integer)",
+      "properties": {
+        "value": { "type": "integer", "example": 27 },
+        "change_absolute": { "type": "integer", "description": "shown as '+3' in the UI, not a percent", "example": 3 },
+        "trend": { "type": "string", "enum": ["up", "down", "flat"], "example": "up" },
+        "sparkline": { "type": "array", "items": { "type": "number" }, "example": [20,19,22,21,24,23,25,24,26,25,27,27] }
+      }
+    },
+    "connected_wallets": {
+      "type": "object",
+      "description": "Card 4 — matches data-count=\"3\". The UI shows '—' instead of a percent when there's no meaningful change; trend 'flat' maps to that.",
+      "properties": {
+        "value": { "type": "integer", "example": 3 },
+        "trend": { "type": "string", "enum": ["up", "down", "flat"], "example": "flat" },
+        "sparkline": { "type": "array", "items": { "type": "number" }, "example": [3,3,3,3,3,3,3,3,3,3,3,3] }
+      }
+    }
+  }
+}

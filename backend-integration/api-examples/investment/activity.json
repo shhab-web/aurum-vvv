@@ -1,0 +1,29 @@
+{
+  "_comment": "MOCK example response for GET /investment/activity — truncated for readability, values are fabricated",
+  "data": [
+    {
+      "id": "ev_tx_1000",
+      "ts": "2026-07-18T10:00:00Z",
+      "kind": "sell",
+      "symbol": "MEMK",
+      "quantity": 70,
+      "amount": 2600.5
+    },
+    {
+      "id": "ev_tx_1001",
+      "ts": "2026-07-17T10:00:00Z",
+      "kind": "buy",
+      "symbol": "ETH",
+      "quantity": 0.09,
+      "amount": -301.5
+    },
+    {
+      "id": "ev_tx_1002",
+      "ts": "2026-07-16T10:00:00Z",
+      "kind": "buy",
+      "symbol": "BTC",
+      "quantity": 0.049,
+      "amount": -3303.58
+    }
+  ]
+}

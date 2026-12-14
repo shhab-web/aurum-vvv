@@ -1,0 +1,24 @@
+{
+  "name": "aurum-qa",
+  "private": true,
+  "description": "Automated smoke / regression / schema checks for the AURUM kit (DOM-level, no browser needed)",
+  "scripts": {
+    "smoke": "node smoke.js",
+    "regress": "node regress.js",
+    "schemas": "node validate.js",
+    "all": "node smoke.js && node regress.js && node validate.js",
+    "build": "node build.js",
+    "stats": "node stats.js"
+  },
+  "dependencies": {
+    "ajv": "^8.17.0",
+    "ajv-formats": "^3.0.1",
+    "jsdom": "^26.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

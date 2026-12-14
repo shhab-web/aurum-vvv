@@ -1,0 +1,74 @@
+{
+  "_comment": "MOCK example response for GET /investment/holdings — truncated for readability, values are fabricated",
+  "data": [
+    {
+      "id": "h_NGEF",
+      "symbol": "NGEF",
+      "name": "Nova Global Equity Fund",
+      "class": "equities",
+      "quantity": 820,
+      "avg_cost": 41.2,
+      "price": 48.62,
+      "value": 39868.4,
+      "cost_basis": 33784,
+      "pl": 6084.4,
+      "pl_pct": 18.01,
+      "day_change_pct": -0.11,
+      "price_history": [
+        49.19,
+        48.89,
+        48.55,
+        48.69,
+        48.77,
+        48.62
+      ],
+      "weight": 15.48
+    },
+    {
+      "id": "h_AULC",
+      "symbol": "AULC",
+      "name": "Atlas US Large Cap ETF",
+      "class": "equities",
+      "quantity": 96,
+      "avg_cost": 188.9,
+      "price": 212.4,
+      "value": 20390.4,
+      "cost_basis": 18134.4,
+      "pl": 2256,
+      "pl_pct": 12.44,
+      "day_change_pct": -1.08,
+      "price_history": [
+        214.51,
+        213.48,
+        213.16,
+        214.1,
+        212.7,
+        212.4
+      ],
+      "weight": 7.92
+    },
+    {
+      "id": "h_MEMK",
+      "symbol": "MEMK",
+      "name": "Meridian Emerging Markets ETF",
+      "class": "equities",
+      "quantity": 540,
+      "avg_cost": 39.8,
+      "price": 37.15,
+      "value": 20061,
+      "cost_basis": 21492,
+      "pl": -1431,
+      "pl_pct": -6.66,
+      "day_change_pct": -0.52,
+      "price_history": [
+        37.27,
+        37.28,
+        37.31,
+        37.17,
+        36.91,
+        37.15
+      ],
+      "weight": 7.79
+    }
+  ]
+}

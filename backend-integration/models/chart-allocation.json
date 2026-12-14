@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/chart-allocation.json",
+  "title": "AllocationChartData",
+  "description": "Feeds the 'Asset allocation' doughnut chart in dashboard.html (canvas#allocChart). Percentages should sum to ~100.",
+  "type": "object",
+  "required": ["assets"],
+  "properties": {
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "percent"],
+        "properties": {
+          "symbol": { "type": "string", "example": "BTC" },
+          "percent": { "type": "number", "example": 38 }
+        }
+      },
+      "example": [
+        { "symbol": "BTC", "percent": 38 },
+        { "symbol": "ETH", "percent": 27 },
+        { "symbol": "SOL", "percent": 14 },
+        { "symbol": "USDC", "percent": 15 },
+        { "symbol": "Other", "percent": 6 }
+      ]
+    }
+  }
+}

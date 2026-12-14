@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article — AURUM</title>
+<meta name="description" content="Article on AI, markets and blockchain finance.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script src="assets/vendor/ethers/ethers.umd.min.js"></script>
+</head>
+<body>
+
+<canvas id="bg-stars"></canvas>
+<div class="glow-orb cyan" style="width:460px;height:460px; top:-80px; right:-140px;"></div>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">AURUM</a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+      <li><a href="features.html" data-i18n="nav_features">Features</a></li>
+      <li><a href="pricing.html" data-i18n="nav_pricing">Pricing</a></li>
+      <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="blockchain.html" data-i18n="nav_blockchain">Blockchain</a></li>
+      <li class="nav-more" id="navMore">
+        <a href="#"><span data-i18n="nav_more">More</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="nav-more-menu">
+          <a href="about.html"><span data-i18n="nav_about">About</span></a>
+          <a href="blog.html" class="active"><span data-i18n="nav_blog">Blog</span></a>
+          <a href="contact.html"><span data-i18n="nav_contact">Contact</span></a>
+          <a href="dashboards/index.html"><span data-i18n="nav_modules">Dashboard modules</span></a>
+          <a href="login.html"><span data-i18n="nav_login">Login</span></a>
+        </div>
+      </li>
+      <li class="nav-mobile-only"><a href="#" class="nav-mobile-wallet" id="walletBtnMobile"><span class="dot"></span><span data-i18n="wallet_connect">Connect Wallet</span></a></li>
+      <li class="nav-mobile-only"><a href="pricing.html" class="nav-mobile-cta" data-i18n="cta_primary">Get Started Free</a></li>
+</ul>
+    <div class="nav-right">
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+          <span id="langLabel">EN</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" role="menu">
+          <button type="button" data-lang="en" class="active">English <span class="lang-code">EN</span></button>
+          <button type="button" data-lang="ar">العربية <span class="lang-code">AR</span></button>
+          <button type="button" data-lang="zh">中文 <span class="lang-code">ZH</span></button>
+          <button type="button" data-lang="hi">हिन्दी <span class="lang-code">HI</span></button>
+          <button type="button" data-lang="fr">Français <span class="lang-code">FR</span></button>
+        </div>
+      </div>
+      <button type="button" class="btn-wallet" id="walletBtn">
+        <span class="dot"></span>
+        <span id="walletLabel" data-i18n="wallet_connect">Connect Wallet</span>
+      </button>
+      <a href="pricing.html" class="btn-primary" data-i18n="cta_primary">Get Started Free</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+<section class="page-header article-head">
+  <div class="container narrow">
+    <div class="breadcrumb"><a href="index.html" data-i18n="nav_home">Home</a><span class="sep">/</span><a href="blog.html" data-i18n="blog_crumb">Blog</a><span class="sep">/</span><span id="crumbTitle"></span></div>
+    <span class="tag-pill" id="artCat"></span>
+    <h1 id="artTitle"></h1>
+    <p class="art-excerpt" id="artExcerpt"></p>
+    <div class="art-meta">
+      <span class="art-avatar" id="artAvatar"></span>
+      <span class="art-byline"><b id="artAuthor"></b><small id="artRole"></small></span>
+      <span class="art-dot">·</span><span id="artDate"></span>
+      <span class="art-dot">·</span><span id="artRead"></span>
+      <span id="artSave"></span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="article-layout">
+      <aside class="article-side">
+        <div class="toc"><b data-i18n="art_toc">On this page</b><ul id="tocList"></ul></div>
+        <div class="share">
+          <b data-i18n="art_share">Share</b>
+          <div class="share-btns">
+            <a id="shX" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+            <a id="shLi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+            <button type="button" id="shCopy" data-i18n-aria="art_copy_link" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></button>
+          </div>
+        </div>
+      </aside>
+
+      <article class="article-body" id="articleBody">
+        <div class="art-cover" id="artCover"></div>
+        <p class="lead" data-i18n="art_lead"></p>
+        <h2 data-i18n="art_h1"></h2>
+        <p data-i18n="art_p1"></p>
+        <p data-i18n="art_p2"></p>
+        <h2 data-i18n="art_h2"></h2>
+        <p data-i18n="art_p3"></p>
+        <blockquote data-i18n="art_quote"></blockquote>
+        <h2 data-i18n="art_h3"></h2>
+        <p data-i18n="art_p4"></p>
+        <div class="takeaways"><b data-i18n="art_k_title"></b><ul><li data-i18n="art_k1"></li><li data-i18n="art_k2"></li><li data-i18n="art_k3"></li></ul></div>
+        <p class="demo-note" data-i18n="art_demo_note"></p>
+      </article>
+    </div>
+
+    <div class="related">
+      <h2 data-i18n="art_related">Related articles</h2>
+      <div class="blog-grid" id="relatedGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="newsletter" id="newsletter">
+      <div class="nl-copy"><h2 data-i18n="nl_title">Get the weekly briefing</h2><p data-i18n="nl_sub">One short email a week.</p></div>
+      <form class="nl-form" id="nlForm" novalidate>
+        <div class="nl-row"><input type="email" id="nlEmail" placeholder="you@company.com" autocomplete="email" required><button type="submit" class="btn-primary" data-i18n="nl_btn">Subscribe</button></div>
+        <label class="nl-consent"><input type="checkbox" id="nlConsent"><span data-i18n="nl_consent">I agree to receive emails and accept the privacy policy.</span></label>
+        <p class="nl-msg" id="nlMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="logo" style="justify-content:center;">AURUM</div>
+    <p data-i18n="footer_text">© 2026 AURUM. The Future of Digital Wealth.</p>
+    <div class="foot-links">
+      <a href="#" data-i18n="foot_privacy">Privacy Policy</a>
+      <a href="#" data-i18n="foot_terms">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/agency.config.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/interactions.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/compliance.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/blog.js"></script>
+<script src="assets/js/article.js"></script>
+</body>
+</html>

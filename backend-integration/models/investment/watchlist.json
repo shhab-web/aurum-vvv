@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/investment/watchlist.json",
+  "title": "Watchlist",
+  "description": "GET /investment/watchlist and the response of POST /investment/watchlist {symbol, action:\"add\"|\"remove\"}. `available` = assets the user may still add.",
+  "type": "object",
+  "required": [
+    "items",
+    "available"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "price",
+          "change_24h"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "change_24h": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "available": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "price",
+          "change_24h"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "change_24h": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

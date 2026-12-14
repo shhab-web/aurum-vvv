@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/investment/activity-event.json",
+  "title": "ActivityEvent",
+  "description": "One row of GET /investment/activity. The UI builds the sentence from `kind` + fields, in the visitor language \u2014 do NOT send pre-translated text.",
+  "type": "object",
+  "required": [
+    "id",
+    "ts",
+    "kind"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "buy",
+        "sell",
+        "dividend",
+        "deposit",
+        "withdrawal",
+        "fee",
+        "rebalance",
+        "alert"
+      ]
+    },
+    "symbol": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quantity": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "amount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  }
+}

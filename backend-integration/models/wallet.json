@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/wallet.json",
+  "title": "Wallet",
+  "description": "A Web3 wallet connected via the 'Connect Wallet' flow (ethers.js, assets/js/main.js → initWallet()). The frontend currently only obtains the address client-side from MetaMask; this model is what your backend would store once it starts persisting that connection against a user account.",
+  "type": "object",
+  "required": ["user_id", "address", "chain_id", "connected_at"],
+  "properties": {
+    "user_id": { "type": "string", "format": "uuid" },
+    "address": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{40}$",
+      "example": "0x71C7656EC7ab88b098defB751B7401B5f6d8976"
+    },
+    "address_short": {
+      "type": "string",
+      "description": "The truncated display format already used in the UI (assets/js/main.js: addr.slice(0,6) + '…' + addr.slice(-4))",
+      "example": "0x71C7…8976"
+    },
+    "chain_id": { "type": "integer", "description": "EVM chain ID, e.g. 1 = Ethereum mainnet", "example": 1 },
+    "label": { "type": "string", "enum": ["metamask", "walletconnect", "coinbase", "other"], "example": "metamask" },
+    "connected_at": { "type": "string", "format": "date-time" },
+    "is_primary": { "type": "boolean", "example": true }
+  }
+}

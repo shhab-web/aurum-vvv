@@ -1,0 +1,82 @@
+================================================================================
+ AURUM — Investment & Portfolio module: backend integration guide
+ dashboards/investment/  ·  data contract for backend developers
+================================================================================
+
+1. HOW THE MODULE GETS ITS DATA
+--------------------------------------------------------------------------------
+The module never contains numbers. Every view calls AurumAPI.get()/post()
+(assets/js/api.js). With the shipped config (api.baseUrl = null) those calls are
+answered by data/investment.mock.js — fabricated demo data, labelled "Demo data"
+in the UI. To go live, set in assets/js/agency.config.js:
+
+    api: { baseUrl: 'https://api.yourclient.com/api' }
+
+and implement the endpoints below. data/investment.mock.js is then never used —
+you can delete it and its <script> tag. No view code changes.
+
+Auth: send your own bearer token. api.js reads localStorage 'aurum_token' and
+sends `Authorization: Bearer <token>` — replace with your session mechanism if
+you use cookies (then fetch needs credentials; edit the one call in api.js).
+
+2. ENDPOINTS
+--------------------------------------------------------------------------------
+Every response is JSON. Examples (real mock output, truncated):
+backend-integration/api-examples/investment/*.json  ·  Schemas: models/investment/
+
+  GET  /investment/summary                 summary.json         KPI cards
+  GET  /investment/performance?range=      performance.json     range = 1m|3m|6m|1y|all
+  GET  /investment/allocation              allocation.json      by_class + by_asset
+  GET  /investment/holdings                holding.json[]       positions
+  GET  /investment/transactions            transaction.json[]   cash + trades
+  GET  /investment/activity                activity-event.json[] newest first
+  GET  /investment/reports                 report.json[]
+  GET  /investment/watchlist               watchlist.json
+  POST /investment/watchlist               watchlist.json       body {symbol, action:"add"|"remove"}
+
+3. RULES THE FRONTEND RELIES ON
+--------------------------------------------------------------------------------
+- Money is a plain number in the account currency (`summary.currency`). The UI
+  formats it for the visitor's language; never send formatted strings.
+- Dates: ISO 8601 (`2026-07-18` or full timestamps in UTC).
+- `performance.*_pct` is cumulative % return rebased to 0 at the first label.
+  Name the real index in `benchmark_name` — the UI shows exactly that text.
+- Activity events carry structured fields, not sentences. The UI writes the
+  sentence in the visitor's language (5 languages built in).
+- Do not return fabricated figures from a production endpoint. The module
+  shows whatever you send as real.
+
+4. SCALE: CLIENT-SIDE vs SERVER-SIDE
+--------------------------------------------------------------------------------
+Holdings, transactions and activity are loaded in full and searched / sorted /
+filtered / paginated in the browser (components/tables/datatable.js). That is
+fine up to roughly a few thousand rows. Beyond that, move to server-side:
+accept ?page, ?pageSize, ?sort, ?q and filter params, return `{ items, total }`,
+and replace the DataTable's local `visible()` with a fetch (the table is one
+file; the column definitions do not change). CSV export is also client-side and
+exports the filtered rows; for large accounts use a server export and set
+`report.download_url`.
+
+5. STATES
+--------------------------------------------------------------------------------
+Loading: skeleton rows while a request is pending.
+Empty:   "Nothing to show yet" when the array is empty; "No transactions match
+         your filters" when filters remove everything.
+Error:   any rejected request (non-2xx or network) shows an error state with a
+         Retry button. Return proper HTTP status codes; the body is not parsed
+         on error.
+Success: toast messages (export done, watchlist changed).
+
+6. WHAT THE FRONTEND DOES NOT DO (by design)
+--------------------------------------------------------------------------------
+No order placement, no payments, no transfers, no custody, no signing. This
+module is read-only plus the watchlist preference. Any such feature must be a
+backend-authorised action built by your team.
+
+7. CUSTOMISATION POINTS
+--------------------------------------------------------------------------------
+- Asset classes: CLS map at the top of dashboards/investment/investment.js plus
+  keys inv_cls_* in dashboards/investment/i18n.js (5 languages).
+- Columns: each table is a `columns:[...]` array — add/remove a column there.
+- Date-range options: RANGES at the top of investment.js.
+- Brand and colours: assets/js/agency.config.js (never edit module CSS).

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/chart-performance.json",
+  "title": "PerformanceChartData",
+  "description": "Proposed shape for the dashboard.html performance chart, loaded through AurumAPI. Compare with performance() in assets/js/api.js.",
+  "type": "object",
+  "required": ["labels", "values"],
+  "properties": {
+    "labels": {
+      "type": "array", "items": { "type": "string" },
+      "description": "X-axis labels, oldest→newest. Currently month names; swap for ISO dates if you want daily granularity.",
+      "example": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"]
+    },
+    "values": {
+      "type": "array", "items": { "type": "number" },
+      "description": "Must be the same length as labels. Portfolio value in USD at each point.",
+      "example": [182000, 191000, 187000, 205000, 214000, 231000, 248904]
+    },
+    "currency": { "type": "string", "example": "USD" }
+  }
+}

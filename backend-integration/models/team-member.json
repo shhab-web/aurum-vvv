@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/team-member.json",
+  "title": "TeamMember",
+  "description": "One card in the 'The Team' grid on about.html. The current cards use a two-letter monogram instead of a real photo (.team-avatar div) — avatar_url is optional for exactly that reason; the frontend already has a CSS fallback if it's null.",
+  "type": "object",
+  "required": ["full_name", "role", "initials"],
+  "properties": {
+    "full_name": { "type": "string", "example": "Layla Karim" },
+    "initials": { "type": "string", "description": "Shown in the circular avatar when no photo is set", "example": "LK" },
+    "avatar_url": { "type": ["string", "null"], "format": "uri", "example": null },
+    "role": {
+      "type": "object",
+      "description": "Keyed by language code, matching team_role1..4 in assets/js/i18n.js",
+      "example": { "en": "CEO & Co-Founder", "ar": "الرئيس التنفيذي والمؤسس المشارك" }
+    },
+    "order": { "type": "integer", "description": "Display order on the page", "example": 1 }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/investment/performance.json",
+  "title": "PerformanceSeries",
+  "description": "GET /investment/performance?range=1m|3m|6m|1y|all \u2014 cumulative % return rebased to 0 at the first point, for the portfolio and a reference index. benchmark_name must name the real index your backend uses.",
+  "type": "object",
+  "required": [
+    "range",
+    "labels",
+    "portfolio_pct",
+    "benchmark_pct",
+    "benchmark_name"
+  ],
+  "properties": {
+    "range": {
+      "type": "string",
+      "enum": [
+        "1m",
+        "3m",
+        "6m",
+        "1y",
+        "all"
+      ]
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    "portfolio_pct": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "benchmark_pct": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "benchmark_name": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+================================================================================
+ AURUM — الـ API Endpoints المقترحة
+ قائمة مرجعية فقط (اقتراح)، مش مفروضة من الـ Frontend — عدّل المسارات
+ والـ conventions زي ما يناسب الـ Backend stack اللي هتستخدمه
+================================================================================
+
+ملاحظة: الـ Frontend حاليًا مبني بـ vanilla JavaScript عادي (مفيش
+framework)، يعني أي endpoint بترجعه هيتستهلك بـ fetch() بسيطة. مفيش
+قيود على نوع الـ Backend (Node / Laravel / Django / أي حاجة) — المهم
+بس الـ response شكله يطابق ملفات الـ models/*.json.
+
+
+المصادقة (Authentication)
+--------------------------------------------------------------------------------
+POST   /api/auth/register          → models/auth.json#RegisterRequest
+POST   /api/auth/login             → models/auth.json#LoginRequest
+POST   /api/auth/social/:provider  → models/auth.json#SocialAuthRequest  (google | apple)
+POST   /api/auth/wallet            → models/auth.json#WalletAuthRequest
+POST   /api/auth/logout
+GET    /api/auth/me                → models/user.json  (المستخدم الحالي بناءً على التوكن)
+
+
+المحفظة (Wallet)
+--------------------------------------------------------------------------------
+POST   /api/wallet/connect         → models/wallet.json  (تخزين عنوان المحفظة بعد التحقق)
+GET    /api/wallet                 → قائمة محافظ المستخدم الحالي
+DELETE /api/wallet/:id             → فصل محفظة
+
+
+الأسعار والباقات (Pricing)
+--------------------------------------------------------------------------------
+GET    /api/plans                  → models/pricing-plan.json[]  (الباقات الثلاثة)
+POST   /api/subscribe              → { plan_id, billing_cycle }  → بدء اشتراك
+
+
+الداشبورد (Dashboard) — كل دول محتاجين auth
+--------------------------------------------------------------------------------
+GET    /api/dashboard/stats        → models/portfolio-stats.json
+GET    /api/dashboard/chart/performance?range=7d  → models/chart-performance.json
+GET    /api/dashboard/chart/allocation            → models/chart-allocation.json
+GET    /api/dashboard/transactions?limit=5        → models/transaction.json[]
+
+  ملاحظة على ?range=7d: جدول "Portfolio performance" حاليًا بيعرض 7
+  نقاط (Jan→Jul). لو هتضيف فلترة بفترة زمنية (7 أيام/30 يوم/سنة)،
+  استخدم query parameter زي المقترح فوق، والـ response يفضل بنفس
+  shape models/chart-performance.json بغض النظر عن المدى.
+
+
+البلوكتشين (Network Stats)
+--------------------------------------------------------------------------------
+GET    /api/network/stats          → models/network-stats.json
+  (الأفضل تحديثها كل دقيقة أو اتنين عن طريق polling أو WebSocket،
+  مش على كل page load — الأرقام دي بطبيعتها بطيئة التغيّر نسبيًا)
+
+
+المدونة (Blog)
+--------------------------------------------------------------------------------
+GET    /api/blog/posts             → models/blog-post.json[]  (قائمة، is_featured=true للمميز)
+GET    /api/blog/posts/:slug       → models/blog-post.json   (مقال واحد كامل)
+
+
+الفريق (About)
+--------------------------------------------------------------------------------
+GET    /api/team                   → models/team-member.json[]
+
+
+التواصل (Contact)
+--------------------------------------------------------------------------------
+POST   /api/contact                → models/contact-message.json
+
+
+================================================================================
+ نصيحة أخيرة: ابدأ بأبسط endpoint (GET /api/plans) وجرب التكامل عليه
+ الأول قبل ما تتوسع للداشبورد المعقد — الهدف إنك تتأكد إن نمط
+ "fetch → حدّث العنصر في الصفحة" شغال صح قبل ما تكرره في أماكن أكتر.
+================================================================================
+
+نقاط تستدعيها الواجهة ولم ترد أعلاه (لا توجد لها مخططات JSON بعد). هذه مقترحات وليست خدمات منفّذة:
+GET  /api/dashboard/health
+GET  /api/market/watchlist
+GET  /api/notifications
+GET  /api/network/gas
+GET  /api/network/blocks?limit=6
+GET  /api/network/transactions?limit=7
+POST /api/newsletter/subscribe
+نقاط وحدة الاستثمار: راجع modules/investment.txt
+ملاحظة: نقاط المصادقة والخطط والفريق مقترحة ولا تستدعيها الواجهة. صفحة الدخول واجهة فقط.

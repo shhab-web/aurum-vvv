@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/investment/holding.json",
+  "title": "Holding",
+  "description": "One row of GET /investment/holdings. `price_history` is the last N closes, oldest first, used by the asset drawer chart.",
+  "type": "object",
+  "required": [
+    "id",
+    "symbol",
+    "name",
+    "class",
+    "quantity",
+    "avg_cost",
+    "price",
+    "value",
+    "cost_basis",
+    "pl",
+    "pl_pct",
+    "weight",
+    "day_change_pct",
+    "price_history"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "symbol": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "class": {
+      "type": "string",
+      "enum": [
+        "equities",
+        "bonds",
+        "crypto",
+        "real_assets"
+      ]
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "avg_cost": {
+      "type": "number"
+    },
+    "price": {
+      "type": "number"
+    },
+    "value": {
+      "type": "number"
+    },
+    "cost_basis": {
+      "type": "number"
+    },
+    "pl": {
+      "type": "number"
+    },
+    "pl_pct": {
+      "type": "number"
+    },
+    "weight": {
+      "type": "number",
+      "description": "Percent of total portfolio value, cash included"
+    },
+    "day_change_pct": {
+      "type": "number"
+    },
+    "price_history": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2
+    }
+  }
+}

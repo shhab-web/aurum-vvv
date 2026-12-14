@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/investment/summary.json",
+  "title": "InvestmentSummary",
+  "description": "GET /investment/summary \u2014 headline numbers for the overview KPI cards. All money values are in `currency`.",
+  "type": "object",
+  "required": [
+    "currency",
+    "as_of",
+    "total_value",
+    "invested",
+    "cash",
+    "day_change_value",
+    "day_change_pct",
+    "unrealized_pl",
+    "unrealized_pl_pct"
+  ],
+  "properties": {
+    "currency": {
+      "type": "string"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the figures are valid for"
+    },
+    "total_value": {
+      "type": "number"
+    },
+    "invested": {
+      "type": "number"
+    },
+    "cash": {
+      "type": "number"
+    },
+    "day_change_value": {
+      "type": "number"
+    },
+    "day_change_pct": {
+      "type": "number"
+    },
+    "unrealized_pl": {
+      "type": "number"
+    },
+    "unrealized_pl_pct": {
+      "type": "number"
+    }
+  }
+}

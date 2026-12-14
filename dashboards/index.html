@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Cairo:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../components/components.css">
+<script src="../assets/vendor/chartjs/chart.umd.min.js"></script>
+<title>Dashboard modules — AURUM</title>
+<meta name="description" content="FinTech dashboard module hub. Available: Investment & Portfolio. Planned: financial administration, trading, Web3.">
+</head>
+<body>
+<div id="app"></div>
+
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/agency.config.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../components/i18n.js"></script>
+<script src="i18n.js"></script>
+<script src="../components/core.js"></script>
+<script src="../components/states/states.js"></script>
+<script src="../components/status/status.js"></script>
+<script src="../components/cards/kpi.js"></script>
+<script src="../components/charts/charts.js"></script>
+<script src="../components/filters/daterange.js"></script>
+<script src="../components/tables/datatable.js"></script>
+<script src="../components/modals/drawer.js"></script>
+<script src="../components/navigation/shell.js"></script>
+<script src="../components/modules.js"></script>
+<script src="../assets/js/compliance.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script>
+AurumKit.shell({
+  base:'../', hubPath:'index.html', titleKey:'hub_title', defaultView:'modules',
+  nav:[{ id:'modules', labelKey:'ak_modules', icon:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z' }],
+  views:{ modules: ctx => {
+    const K = AurumKit, t = AurumUI.t, esc = K.esc;
+    ctx.el.innerHTML = K.pageHead('hub_title', 'hub_sub') + '<div class="ak-grid c2">' + K.modules.map(m => {
+      const on = m.status === 'available';
+      return '<section class="ak-card ak-mod"><div class="ak-card-head"><h3>' + esc(t(m.nameKey)) + '</h3>' + K.pill(m.status, t(on ? 'ak_available' : 'ak_planned'), on ? 'success' : 'neutral') + '</div>' +
+        '<p>' + esc(t('hub_' + m.id + '_d')) + '</p><span class="ak-muted"><b>' + esc(t('hub_who')) + ':</b> ' + esc(t('hub_' + m.id + '_who')) + '</span>' +
+        (on ? '<a class="ak-btn primary" href="' + m.path + '">' + esc(t('hub_open')) + '</a>' : '<span class="ak-btn" style="opacity:.45;cursor:default">' + esc(t('ak_planned')) + '</span>') + '</section>';
+    }).join('') + '</div>';
+  } }
+});
+</script>
+</body>
+</html>

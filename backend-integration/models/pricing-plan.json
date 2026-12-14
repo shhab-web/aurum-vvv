@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/pricing-plan.json",
+  "title": "PricingPlan",
+  "description": "Proposed shape of one plan on pricing.html. The page currently holds both prices in HTML data attributes.",
+  "type": "object",
+  "required": ["id", "name", "price_monthly", "price_yearly", "features"],
+  "properties": {
+    "id": { "type": "string", "enum": ["starter", "pro", "agency"], "example": "pro" },
+    "name": { "type": "string", "example": "Pro" },
+    "price_monthly": { "type": "number", "example": 149 },
+    "price_yearly": { "type": "number", "description": "Already discounted ~20% in the current data", "example": 119 },
+    "currency": { "type": "string", "example": "USD" },
+    "is_featured": { "type": "boolean", "description": "Pro is currently the 'Most Popular' highlighted card", "example": true },
+    "features": {
+      "type": "array", "items": { "type": "string" },
+      "example": ["Everything in Starter", "5 connected wallets", "Portfolio automation & rebalancing", "Priority support, 5 languages", "Advanced risk analytics"]
+    }
+  }
+}

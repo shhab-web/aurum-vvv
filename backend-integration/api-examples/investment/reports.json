@@ -1,0 +1,26 @@
+{
+  "_comment": "MOCK example response for GET /investment/reports — truncated for readability, values are fabricated",
+  "data": [
+    {
+      "id": "r1",
+      "type": "monthly_statement",
+      "period": "2026-06",
+      "generated_at": "2026-07-02T06:00:00Z",
+      "status": "ready"
+    },
+    {
+      "id": "r2",
+      "type": "monthly_statement",
+      "period": "2026-05",
+      "generated_at": "2026-06-02T06:00:00Z",
+      "status": "ready"
+    },
+    {
+      "id": "r3",
+      "type": "monthly_statement",
+      "period": "2026-04",
+      "generated_at": "2026-05-02T06:00:00Z",
+      "status": "ready"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/user.json",
+  "title": "User",
+  "description": "An authenticated AURUM account. Maps to login.html (register form) and any page showing account/profile info.",
+  "type": "object",
+  "required": ["id", "full_name", "email", "preferred_language", "created_at"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid", "example": "b3f1c2a0-5e2a-4b7a-9c3a-1a2b3c4d5e6f" },
+    "full_name": { "type": "string", "example": "Ahmed Hassan" },
+    "email": { "type": "string", "format": "email", "example": "ahmed@example.com" },
+    "avatar_url": { "type": ["string", "null"], "format": "uri", "example": null },
+    "preferred_language": {
+      "type": "string",
+      "description": "Must match one of the 5 language codes the frontend already supports — see assets/js/i18n.js",
+      "enum": ["en", "ar", "zh", "hi", "fr"],
+      "example": "en"
+    },
+    "plan": {
+      "type": "string",
+      "description": "Matches the 3 pricing tiers in pricing.html — see pricing-plan.json",
+      "enum": ["starter", "pro", "agency"],
+      "example": "pro"
+    },
+    "billing_cycle": { "type": "string", "enum": ["monthly", "yearly"], "example": "monthly" },
+    "created_at": { "type": "string", "format": "date-time", "example": "2026-01-14T09:30:00Z" }
+  }
+}

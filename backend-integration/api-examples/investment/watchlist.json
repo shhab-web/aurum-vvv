@@ -1,0 +1,39 @@
+{
+  "_comment": "MOCK example response for GET /investment/watchlist — truncated for readability, values are fabricated",
+  "data": {
+    "items": [
+      {
+        "symbol": "NVTF",
+        "name": "Nova Tech Innovators ETF",
+        "price": 54.2,
+        "change_24h": 0.84
+      },
+      {
+        "symbol": "GRNE",
+        "name": "Green Energy Index ETF",
+        "price": 28.9,
+        "change_24h": -0.42
+      },
+      {
+        "symbol": "SOL",
+        "name": "Solana",
+        "price": 168.4,
+        "change_24h": -1.12
+      }
+    ],
+    "available": [
+      {
+        "symbol": "HLTH",
+        "name": "Meridian Healthcare ETF",
+        "price": 73.8,
+        "change_24h": 0.31
+      },
+      {
+        "symbol": "WBIF",
+        "name": "Wide Bond Income Fund",
+        "price": 21.3,
+        "change_24h": 0.05
+      }
+    ]
+  }
+}

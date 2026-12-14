@@ -1,0 +1,78 @@
+/* Dictionary for this component/module (5 languages). Generated source of truth: keep keys identical across languages. */
+AurumI18n.extend({
+ "en": {
+  "ak_loading": "Loading…",
+  "ak_error_title": "Couldn't load this data",
+  "ak_error_text": "Check your connection or API configuration, then try again.",
+  "ak_retry": "Try again",
+  "ak_empty_title": "Nothing to show yet",
+  "ak_search": "Search…",
+  "ak_all": "All",
+  "ak_back_site": "Back to website",
+  "ak_modules": "Modules",
+  "ak_mock_note": "All figures on this screen are mock data for demonstration. They are not real market or account data.",
+  "ak_details": "Details",
+  "ak_available": "Available",
+  "ak_planned": "Planned"
+ },
+ "ar": {
+  "ak_loading": "جارٍ التحميل…",
+  "ak_error_title": "تعذّر تحميل هذه البيانات",
+  "ak_error_text": "تحقق من الاتصال أو إعدادات API ثم حاول مجددًا.",
+  "ak_retry": "حاول مجددًا",
+  "ak_empty_title": "لا يوجد ما يُعرض بعد",
+  "ak_search": "بحث…",
+  "ak_all": "الكل",
+  "ak_back_site": "العودة إلى الموقع",
+  "ak_modules": "الوحدات",
+  "ak_mock_note": "جميع الأرقام في هذه الشاشة بيانات تجريبية للعرض فقط وليست بيانات سوق أو حسابات حقيقية.",
+  "ak_details": "التفاصيل",
+  "ak_available": "متاح",
+  "ak_planned": "مخطط له"
+ },
+ "zh": {
+  "ak_loading": "加载中…",
+  "ak_error_title": "无法加载此数据",
+  "ak_error_text": "请检查网络连接或 API 配置后重试。",
+  "ak_retry": "重试",
+  "ak_empty_title": "暂无内容",
+  "ak_search": "搜索…",
+  "ak_all": "全部",
+  "ak_back_site": "返回网站",
+  "ak_modules": "模块",
+  "ak_mock_note": "本页所有数字均为演示用模拟数据，并非真实市场或账户数据。",
+  "ak_details": "详情",
+  "ak_available": "可用",
+  "ak_planned": "计划中"
+ },
+ "hi": {
+  "ak_loading": "लोड हो रहा है…",
+  "ak_error_title": "यह डेटा लोड नहीं हो सका",
+  "ak_error_text": "अपना कनेक्शन या API कॉन्फ़िगरेशन जाँचें, फिर पुनः प्रयास करें।",
+  "ak_retry": "फिर कोशिश करें",
+  "ak_empty_title": "अभी दिखाने के लिए कुछ नहीं",
+  "ak_search": "खोजें…",
+  "ak_all": "सभी",
+  "ak_back_site": "वेबसाइट पर वापस",
+  "ak_modules": "मॉड्यूल",
+  "ak_mock_note": "इस स्क्रीन के सभी आँकड़े प्रदर्शन के लिए मॉक डेटा हैं। ये वास्तविक बाज़ार या खाता डेटा नहीं हैं।",
+  "ak_details": "विवरण",
+  "ak_available": "उपलब्ध",
+  "ak_planned": "योजना में"
+ },
+ "fr": {
+  "ak_loading": "Chargement…",
+  "ak_error_title": "Impossible de charger ces données",
+  "ak_error_text": "Vérifiez votre connexion ou la configuration de l'API, puis réessayez.",
+  "ak_retry": "Réessayer",
+  "ak_empty_title": "Rien à afficher pour l'instant",
+  "ak_search": "Rechercher…",
+  "ak_all": "Tous",
+  "ak_back_site": "Retour au site",
+  "ak_modules": "Modules",
+  "ak_mock_note": "Tous les chiffres de cet écran sont des données fictives de démonstration, pas des données réelles de marché ou de compte.",
+  "ak_details": "Détails",
+  "ak_available": "Disponible",
+  "ak_planned": "Prévu"
+ }
+});

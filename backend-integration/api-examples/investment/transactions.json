@@ -1,0 +1,38 @@
+{
+  "_comment": "MOCK example response for GET /investment/transactions — truncated for readability, values are fabricated",
+  "data": [
+    {
+      "id": "tx_1000",
+      "date": "2026-07-18",
+      "type": "sell",
+      "symbol": "MEMK",
+      "name": "Meridian Emerging Markets ETF",
+      "quantity": 70,
+      "price": 37.15,
+      "amount": 2600.5,
+      "status": "completed"
+    },
+    {
+      "id": "tx_1001",
+      "date": "2026-07-17",
+      "type": "buy",
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "quantity": 0.09,
+      "price": 3350,
+      "amount": -301.5,
+      "status": "completed"
+    },
+    {
+      "id": "tx_1002",
+      "date": "2026-07-16",
+      "type": "buy",
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "quantity": 0.049,
+      "price": 67420,
+      "amount": -3303.58,
+      "status": "completed"
+    }
+  ]
+}

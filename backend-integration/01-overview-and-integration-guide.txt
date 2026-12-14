@@ -1,0 +1,34 @@
+# AURUM backend integration overview
+
+AURUM ships **no backend, database or production API**. `assets/js/api.js` is an abstraction: with `api.baseUrl = null` it answers from built-in mock data; with a URL it sends the same calls with `fetch`. The setting is global, so it switches the site and the Investment module together. Your server must then implement every called route.
+
+## A. Website and primary dashboard: where data comes from
+| Area | Current source |
+|---|---|
+| `dashboard.html` (`dashboard.js`): stats, charts, transactions, watchlist, health, notifications | `AurumAPI` calls, mock data |
+| `blockchain.html` network stats, gas, blocks, transactions (`blockchain.js`) | `AurumAPI` calls, mock data |
+| `blog.html`, `blog-post.html` | `AurumAPI.get('/blog/posts')`, mock data |
+| Contact form, newsletter | `AurumAPI.post`; the mock accepts and stores nothing on a server |
+| Wallet panel | The connected wallet (see below); demo values when not connected |
+| `index.html`, `pricing.html`, `about.html`, `features.html` content | Written in HTML and translation files |
+| `login.html` | Interface only; sends nothing |
+
+## B. Investment module
+Calls `AurumAPI.get('/investment/...')`. Handlers in `data/investment.mock.js` are registered with `AurumAPI.mock()`. Routes and shapes: `modules/investment.txt`, `models/investment/`, `api-examples/`.
+
+## Replacing mock data
+1. Implement the routes under your base URL (the paths the code calls omit any `/api` prefix, so include it in `baseUrl` if you use one).
+2. Return the same shapes as the mock functions in `api.js` and `data/investment.mock.js`. These are the reference for what the screens read.
+3. Set `api.baseUrl` in `assets/js/agency.config.js` and test each screen.
+
+Only the Investment examples are validated against schemas. The other files in `models/` are proposals and have not been checked against the mock output.
+
+## Wallet
+With an injected EIP-1193 wallet, the code reads the account address, chain, native balance and latest block, plus token balances on Ethereum mainnet. These are actual values from the wallet's network, not mock data. Network statistics, gas and activity feeds on the same page remain mock data. There is no signing, transaction sending, account linking or server-side ownership check.
+
+Automated testing used a mock provider and checked only connection and address display. It has not been verified with real MetaMask or a live network.
+
+## Your responsibilities
+Authentication and sessions, per-user authorization, database, financial data providers, payments, input validation, CORS and HTTPS. `api.js` attaches `Authorization: Bearer` from `localStorage.aurum_token` if present, but nothing sets it. It has no timeout or retry.
+
+Endpoint list: `02-suggested-api-endpoints.txt`. Dynamic text such as blog titles is expected per language (`en, ar, zh, hi, fr`).

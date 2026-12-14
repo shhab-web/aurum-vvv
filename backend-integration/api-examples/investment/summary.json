@@ -1,0 +1,14 @@
+{
+  "_comment": "MOCK example response for GET /investment/summary — truncated for readability, values are fabricated",
+  "data": {
+    "currency": "USD",
+    "as_of": "2026-07-18",
+    "total_value": 257612.02,
+    "invested": 239161.7,
+    "cash": 18450.32,
+    "day_change_value": 23.65,
+    "day_change_pct": 0.01,
+    "unrealized_pl": 28114.3,
+    "unrealized_pl_pct": 13.32
+  }
+}

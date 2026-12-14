@@ -1,0 +1,89 @@
+================================================================================
+ AURUM — Suggested API Endpoints
+ A reference list only (a suggestion, not required by the frontend). Rename
+ routes and adapt conventions to whatever backend stack you use.
+================================================================================
+
+Note: the frontend is plain vanilla JavaScript (no framework), so any endpoint
+you build is consumed with a simple fetch(). There are no constraints on the
+backend technology (Node / Laravel / Django / anything). All that matters is
+that each response matches the shape of the matching models/*.json file.
+
+
+AUTHENTICATION
+--------------------------------------------------------------------------------
+POST   /api/auth/register          -> models/auth.json#RegisterRequest
+POST   /api/auth/login             -> models/auth.json#LoginRequest
+POST   /api/auth/social/:provider  -> models/auth.json#SocialAuthRequest  (google | apple)
+POST   /api/auth/wallet            -> models/auth.json#WalletAuthRequest
+POST   /api/auth/logout
+GET    /api/auth/me                -> models/user.json  (current user, from the token)
+
+
+WALLET
+--------------------------------------------------------------------------------
+POST   /api/wallet/connect         -> models/wallet.json  (store the address after verification)
+GET    /api/wallet                 -> the current user's wallets
+DELETE /api/wallet/:id             -> disconnect a wallet
+
+
+PRICING
+--------------------------------------------------------------------------------
+GET    /api/plans                  -> models/pricing-plan.json[]  (the three plans)
+POST   /api/subscribe              -> { plan_id, billing_cycle }  -> start a subscription
+
+
+DASHBOARD (all require auth)
+--------------------------------------------------------------------------------
+GET    /api/dashboard/stats        -> models/portfolio-stats.json
+GET    /api/dashboard/chart/performance?range=7d  -> models/chart-performance.json
+GET    /api/dashboard/chart/allocation            -> models/chart-allocation.json
+GET    /api/dashboard/transactions?limit=5        -> models/transaction.json[]
+
+  About ?range=7d: the "Portfolio performance" chart currently shows 7 points
+  (Jan to Jul). If you add period filtering (7 days / 30 days / 1 year), use a
+  query parameter like the one above, and keep the response in the same shape
+  as models/chart-performance.json whatever the range.
+
+
+BLOCKCHAIN (network stats)
+--------------------------------------------------------------------------------
+GET    /api/network/stats          -> models/network-stats.json
+  (Better refreshed every minute or two via polling or a WebSocket, not on
+  every page load. These numbers change relatively slowly by nature.)
+
+
+BLOG
+--------------------------------------------------------------------------------
+GET    /api/blog/posts             -> models/blog-post.json[]  (list; is_featured=true for the featured one)
+GET    /api/blog/posts/:slug       -> models/blog-post.json   (one full article)
+
+
+TEAM (About)
+--------------------------------------------------------------------------------
+GET    /api/team                   -> models/team-member.json[]
+
+
+CONTACT
+--------------------------------------------------------------------------------
+POST   /api/contact                -> models/contact-message.json
+
+
+================================================================================
+ Final tip: start with the simplest endpoint (GET /api/plans) and test the
+ integration on it first before moving to the complex dashboard. The goal is
+ to confirm the "fetch -> update the element on the page" pattern works
+ before repeating it in more places.
+================================================================================
+
+CALLED BY THE FRONTEND BUT NOT LISTED ABOVE (no JSON Schema yet; shapes: assets/js/api.js)
+GET    /api/dashboard/health
+GET    /api/market/watchlist
+GET    /api/notifications
+GET    /api/network/gas
+GET    /api/network/blocks?limit=6
+GET    /api/network/transactions?limit=7
+POST   /api/newsletter/subscribe
+Investment endpoints: see modules/investment.txt.
+NOT CALLED BY THE FRONTEND (suggestions only): auth, wallet storage, plans, subscribe,
+team. login.html is a UI demo and authenticates nobody.

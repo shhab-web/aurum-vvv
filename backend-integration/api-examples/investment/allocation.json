@@ -1,0 +1,52 @@
+{
+  "_comment": "MOCK example response for GET /investment/allocation — truncated for readability, values are fabricated",
+  "data": {
+    "by_class": [
+      {
+        "class": "equities",
+        "value": 80319.8,
+        "percent": 31.18
+      },
+      {
+        "class": "bonds",
+        "value": 51487.5,
+        "percent": 19.99
+      },
+      {
+        "class": "crypto",
+        "value": 63240.4,
+        "percent": 24.55
+      },
+      {
+        "class": "real_assets",
+        "value": 44114,
+        "percent": 17.12
+      },
+      {
+        "class": "cash",
+        "value": 18450.32,
+        "percent": 7.16
+      }
+    ],
+    "by_asset": [
+      {
+        "symbol": "NGEF",
+        "class": "equities",
+        "value": 39868.4,
+        "percent": 15.48
+      },
+      {
+        "symbol": "AULC",
+        "class": "equities",
+        "value": 20390.4,
+        "percent": 7.92
+      },
+      {
+        "symbol": "MEMK",
+        "class": "equities",
+        "value": 20061,
+        "percent": 7.79
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://aurum.app/schemas/investment/allocation.json",
+  "title": "Allocation",
+  "description": "GET /investment/allocation \u2014 both groupings the allocation chart can show. percent values should sum to ~100 in each list.",
+  "type": "object",
+  "required": [
+    "by_class",
+    "by_asset"
+  ],
+  "properties": {
+    "by_class": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "class",
+          "value",
+          "percent"
+        ],
+        "properties": {
+          "class": {
+            "type": "string",
+            "enum": [
+              "equities",
+              "bonds",
+              "crypto",
+              "real_assets",
+              "cash"
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "percent": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "by_asset": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "symbol",
+          "class",
+          "value",
+          "percent"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          },
+          "percent": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
