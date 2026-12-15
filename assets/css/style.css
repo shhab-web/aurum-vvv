@@ -1173,3 +1173,27 @@ th.num{ text-align:end; }
 
 .features-grid.cols-3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
 @media (max-width:640px){ .features-grid.cols-3{ grid-template-columns:minmax(0,1fr); } }
+
+/* ---------- mobile navigation ---------- */
+/* Decorative glow orbs sit partly outside the page. Mobile browsers widen the layout
+   viewport to include them, which pushed the menu button off screen. Clip them. */
+html{ overflow-x:hidden; }
+body{ position:relative; overflow-x:hidden; overflow-x:clip; }
+
+@media (max-width:992px){
+  .menu-toggle{ display:block; flex-shrink:0; width:44px; height:44px; border:1px solid var(--glass-border); border-radius:10px; cursor:pointer; }
+  .menu-toggle span{ left:11px; right:11px; }
+  .menu-toggle span:nth-child(1){ top:13px; }
+  .menu-toggle span:nth-child(2){ top:20px; }
+  .menu-toggle span:nth-child(3){ top:27px; }
+  .menu-toggle.open{ border-color:var(--gold); }
+  .nav-links.open{ display:flex; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch; gap:0;
+    padding:8px 24px 24px; background:rgba(10,22,40,0.98); border-bottom:1px solid var(--glass-border);
+    max-height:calc(100vh - 77px); max-height:calc(100dvh - 77px); overflow-y:auto; overscroll-behavior:contain; }
+  .nav-links.open > li > a{ display:flex; align-items:center; min-height:44px; }
+  .nav-links.open > li > a::after{ display:none; }
+  .nav-links.open #navMore > a{ display:none; }
+  .nav-links.open .nav-more-menu{ position:static; opacity:1; visibility:visible; transform:none; min-width:0; padding:0; background:none; border:0; box-shadow:none; backdrop-filter:none; }
+  .nav-links.open .nav-more-menu a{ min-height:44px; padding-inline:0; font-size:inherit; }
+  .nav-links.open .nav-mobile-cta{ justify-content:center; margin-top:8px; }
+}

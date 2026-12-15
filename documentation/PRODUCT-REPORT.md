@@ -65,6 +65,7 @@ A buyer starts with page designs, a multilingual and RTL foundation, reusable in
 | Chromium interactions | 20/20 passed |
 | Entrance effects and counters | 36/36 passed |
 | Layout and console errors, seven widths, EN and AR | No issues reported |
+| Mobile navigation (mobile emulation, eight widths, EN and AR) | No failures |
 | Minified build matches sources | Passed |
 
 ## 7. Functionality status

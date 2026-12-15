@@ -95,21 +95,26 @@ function initMobileMenu(){
   if(!toggle) return;
   const nav = document.querySelector('.nav-links');
 
-  function closeMenu(){
-    if(window.innerWidth > 992) return; // only relevant in the mobile layout
-    nav.style.display = 'none';
+  // one class drives the panel; CSS in style.css does the layout
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
-
-  toggle.addEventListener('click', function(){
-    const isOpen = nav.style.display === 'flex';
-    nav.style.display = isOpen ? 'none' : 'flex';
-    nav.style.cssText += isOpen ? '' : 'position:fixed;top:76px;left:0;right:0;flex-direction:column;align-items:flex-start;background:rgba(10,22,40,0.97);padding:24px;gap:18px;backdrop-filter:blur(20px);max-height:calc(100vh - 76px);overflow-y:auto;';
+  function closeMenu(){ setMenu(false); }
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', ()=> setMenu(!nav.classList.contains('open')));
+  document.addEventListener('click', e=>{
+    if(nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) closeMenu();
   });
-
-  // the Connect Wallet / Get Started entries that live inside the mobile
-  // dropdown (see .nav-mobile-only in style.css) should close the menu
-  // after use, same as any other nav link would by navigating away
-  nav.querySelectorAll('.nav-mobile-cta').forEach(a=> a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape' && nav.classList.contains('open')){ closeMenu(); toggle.focus(); }
+  });
+  nav.addEventListener('click', e=>{
+    const link = e.target.closest('a');
+    if(link && link.parentElement.id !== 'navMore') closeMenu();
+  });
+  window.addEventListener('resize', ()=>{ if(window.innerWidth > 992) closeMenu(); });
 
   // mobile wallet link reuses the exact same connect flow as the real
   // #walletBtn in the top bar; the label is painted centrally by initWallet()

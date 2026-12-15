@@ -17,7 +17,7 @@ async def main():
     b=await p.chromium.launch()
     for lang in [sys.argv[1]]:
       for w in W:
-        c=await b.new_context(viewport={'width':w,'height':800})
+        c=await b.new_context(viewport={'width':w,'height':800},is_mobile=w<=430,has_touch=w<=430)
         await c.add_init_script(f"localStorage.setItem('aurum_lang','{lang}');localStorage.setItem('aurum_consent',JSON.stringify({{version:1,necessary:true}}))")
         await c.route(lambda u:not u.startswith('http://127.0.0.1'),lambda r:r.abort())
         for u in P:
@@ -29,6 +29,7 @@ async def main():
           for y in range(0,await pg.evaluate('document.body.scrollHeight'),600): await pg.evaluate(f'window.scrollTo(0,{y})');await pg.wait_for_timeout(30)
           await pg.wait_for_timeout(800)
           errs+=['runaway canvas height '+str(h) for h in await pg.evaluate("[...document.querySelectorAll('canvas')].filter(c=>window.Chart&&Chart.getChart(c)).map(c=>c.clientHeight).filter(h=>h>1200).slice(0,1)")]
+          if await pg.evaluate('innerWidth')!=w: errs.append('layout viewport widened')
           for x in errs+['overflow '+o for o in await pg.evaluate(JS)]:
             res.setdefault(u+' | '+x,[]).append(f'{lang}{w}')
           await pg.close()
